@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Night Shift Handover — NOC-9557
 
 ## Setup
@@ -62,3 +63,6 @@ Do not invent a threshold. Add the exact sleeping-cell criterion from the assess
 | Throughput (rows/second)  | 43,191.3  | 126,226.8 |
 
 Four worker processing achieved approximately 2.92 times the processing stage throughput of the single worker run. Both configurations produced identical results for the reported metrics.
+=======
+# night_shift_handover_starter
+>>>>>>> 368fd25fa24fef823c0d5dc9f87e28d0d16944c2
