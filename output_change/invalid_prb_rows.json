@@ -1,0 +1,37 @@
+[
+  {
+    "cell_id": "MH5324-2",
+    "ts": "2026-12-08T10:30:00Z",
+    "ingest_seq": "1065692.425",
+    "original_prb": "-1.581023188",
+    "normalized_prb": -1.581023188
+  },
+  {
+    "cell_id": "MH5324-3",
+    "ts": "2026-12-08T10:00:00Z",
+    "ingest_seq": "1065685.878",
+    "original_prb": "-0.654062319",
+    "normalized_prb": -0.654062319
+  },
+  {
+    "cell_id": "MH5324-1",
+    "ts": "2026-12-08T10:00:00Z",
+    "ingest_seq": "1065688.06",
+    "original_prb": "-0.963049275",
+    "normalized_prb": -0.963049275
+  },
+  {
+    "cell_id": "MH5324-1",
+    "ts": "2026-12-08T10:25:00Z",
+    "ingest_seq": "1065690.243",
+    "original_prb": "-1.272036232",
+    "normalized_prb": -1.272036232
+  },
+  {
+    "cell_id": "MH5324-1",
+    "ts": "2026-12-08T10:40:00Z",
+    "ingest_seq": "1065683.695",
+    "original_prb": "-0.345075362",
+    "normalized_prb": -0.345075362
+  }
+]

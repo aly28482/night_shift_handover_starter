@@ -1,0 +1,16 @@
+{
+  "handover_ref": "NOC-9557",
+  "baseline_clean_readings": 273258,
+  "new_readings": 28,
+  "replacements": 5,
+  "updated_clean_readings": 273286,
+  "affected_cells": 11,
+  "total_traffic_gb": 70584.98,
+  "mean_prb_percent": 42.12,
+  "unplanned_incidents": 17,
+  "planned_incidents": 6,
+  "incident_count": 23,
+  "incident_rule": "3 consecutive down intervals",
+  "invalid_prb_rows": 5,
+  "unrecognised_late_rows": 33
+}

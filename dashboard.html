@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Shift Handover | NOC-9557</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+  --navy: #101d35;
+  --blue: #2563eb;
+  --bg: #f3f6fb;
+  --white: #ffffff;
+  --text: #172033;
+  --muted: #64748b;
+  --border: #e5eaf2;
+  --red: #dc2626;
+  --green: #16a34a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: linear-gradient(120deg, #101d35, #1e3a65);
+  color: white;
+  padding: 25px 5%;
+  box-shadow: 0 4px 15px rgba(16,29,53,.15);
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: .2px;
+}
+
+header p {
+  margin: 7px 0 0;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.header-tag {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 13px;
+}
+
+main {
+  max-width: 1400px;
+  margin: 30px auto;
+  padding: 0 24px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 28px 0 15px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.section-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 21px;
+  box-shadow: 0 3px 12px rgba(15,23,42,.035);
+  min-width: 0;
+}
+
+.metric-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(15,23,42,.08);
+}
+
+.metric-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.metric {
+  font-size: clamp(23px, 2.4vw, 30px);
+  font-weight: 750;
+  margin-top: 12px;
+  letter-spacing: -.7px;
+  overflow-wrap: anywhere;
+}
+
+.metric-subtitle {
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.metric-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--blue);
+}
+
+.metric-card.danger::after {
+  background: var(--red);
+}
+
+.metric-card.success::after {
+  background: var(--green);
+}
+
+.panel {
+  margin-top: 22px;
+}
+
+.panel h2 {
+  margin: 0 0 7px;
+  font-size: 17px;
+}
+
+.panel-description {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  width: 100%;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 700px;
+}
+
+th {
+  background: #f5f7fb;
+  color: #475569;
+  font-weight: 650;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+th, td {
+  padding: 14px 13px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+tbody tr:hover {
+  background: #f8faff;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status.unplanned {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.status.planned {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.notice {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 17px;
+  color: #1e40af;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.notice strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 18px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-box {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+}
+
+.heat {
+  display: grid;
+  grid-template-columns: repeat(48, minmax(5px, 1fr));
+  gap: 3px;
+  width: 100%;
+}
+
+.cell {
+  height: 17px;
+  border-radius: 3px;
+  background: #e7ebf0;
+  min-width: 0;
+}
+
+.heat-time {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+.empty {
+  padding: 22px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+@media (max-width: 850px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  main {
+    padding: 0 13px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    padding: 20px;
+  }
+
+  header h1 {
+    font-size: 21px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .chart-container {
+    height: 250px;
+  }
+
+  .heat {
+    gap: 2px;
+  }
+
+  .cell {
+    height: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+    <div>
+      <h1>Network Operations Centre</h1>
+      <p>Night Shift Handover · Network Performance Monitoring</p>
+    </div>
+    <div class="header-tag">HANDOVER REF: NOC-9557</div>
+  </div>
+</header>
+
+<main>
+
+  <div class="section-heading">
+    <div>
+      <h2>Performance overview</h2>
+      <p>48-hour network monitoring summary</p>
+    </div>
+  </div>
+
+  <section class="grid" id="metrics">
+    <div class="card">Loading performance metrics...</div>
+  </section>
+
+  <section class="card panel">
+    <h2>Network availability timeline</h2>
+    <div class="panel-description">
+      Number of cells experiencing downtime across the monitoring period.
+    </div>
+    <div class="chart-container">
+      <canvas id="timeline"></canvas>
+    </div>
+  </section>
+
+  <section class="card panel">
+    <h2>Incident register</h2>
+    <div class="panel-description">
+      Detected network outages grouped by site and classified by maintenance status.
+    </div>
+    <div id="incidents">Loading incidents...</div>
+  </section>
+
+  <section class="card panel">
+    <h2>Sleeping-cell suspects</h2>
+    <div class="panel-description">
+      Assessment of potential sleeping cells.
+    </div>
+    <div id="sleepers"></div>
+  </section>
+
+  <section class="card panel">
+    <h2>48-hour cell heatmap</h2>
+    <div class="panel-description">
+      Each square represents one 5-minute interval. Darker red indicates more cells down.
+    </div>
+
+    <div class="heatmap-legend">
+      <div class="legend-item"><span class="legend-box" style="background:#e7ebf0"></span>0 down</div>
+      <div class="legend-item"><span class="legend-box" style="background:#fca5a5"></span>Low</div>
+      <div class="legend-item"><span class="legend-box" style="background:#ef4444"></span>Medium</div>
+      <div class="legend-item"><span class="legend-box" style="background:#991b1b"></span>High</div>
+    </div>
+
+    <div class="heat" id="heat"></div>
+
+    <div class="heat-time">
+      <span>Start · 07 Dec</span>
+      <span>24 hours</span>
+      <span>End · 09 Dec</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Night Shift Handover · NOC-9557 · Network Operations Dashboard
+</footer>
+
+<script>
+let timelineChart = null;
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function formatNumber(value) {
+  return Number(value).toLocaleString("en-IN");
+}
+
+async function load() {
+  const [s, i, t, sl] = await Promise.all([
+    fetch("/api/summary").then(r => {
+      if (!r.ok) throw new Error("Summary API failed");
+      return r.json();
+    }),
+    fetch("/api/incidents").then(r => {
+      if (!r.ok) throw new Error("Incidents API failed");
+      return r.json();
+    }),
+    fetch("/api/timeline").then(r => {
+      if (!r.ok) throw new Error("Timeline API failed");
+      return r.json();
+    }),
+    fetch("/api/sleeping-cells").then(r => {
+      if (!r.ok) throw new Error("Sleeping cells API failed");
+      return r.json();
+    })
+  ]);
+
+  // KPI cards
+  const cards = [
+    {
+      label: "Clean readings",
+      value: formatNumber(s.clean_readings ?? 0),
+      subtitle: "After deduplication"
+    },
+    {
+      label: "Total traffic",
+      value: formatNumber(s.total_traffic_gb ?? 0) + " GB",
+      subtitle: "48-hour traffic"
+    },
+    {
+      label: "Mean PRB",
+      value: s.mean_prb_percent == null ? "—" : s.mean_prb_percent + "%",
+      subtitle: "Average utilisation"
+    },
+    {
+      label: "Unplanned incidents",
+      value: formatNumber(s.unplanned_incidents ?? 0),
+      subtitle: "Outside maintenance windows",
+      type: "danger"
+    },
+    {
+      label: "Processing workers",
+      value: s.workers ?? "—",
+      subtitle: "Parallel workers",
+      type: "success"
+    },
+    {
+      label: "Processing throughput",
+      value: s.rows_per_second ? formatNumber(Math.round(s.rows_per_second)) : "—",
+      subtitle: "Rows per second"
+    }
+  ];
+
+  document.getElementById("metrics").innerHTML = cards.map(c => `
+    <div class="card metric-card ${c.type || ""}">
+      <div class="metric-label">${c.label}</div>
+      <div class="metric">${c.value}</div>
+      <div class="metric-subtitle">${c.subtitle}</div>
+    </div>
+  `).join("");
+
+  // Incident register - chronological order
+  const incidents = [...(i.incidents || [])].sort(
+    (a, b) => new Date(a.start_utc) - new Date(b.start_utc)
+  );
+
+  document.getElementById("incidents").innerHTML = incidents.length
+    ? `
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Site</th>
+            <th>Cells</th>
+            <th>Start (UTC)</th>
+            <th>End (UTC)</th>
+            <th>Classification</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${incidents.map(x => {
+            const cls = String(x.classification || "").toLowerCase();
+            const status = cls === "unplanned" ? "unplanned" : "planned";
+
+            return `
+              <tr>
+                <td><strong>${escapeHTML(x.site_id)}</strong></td>
+                <td>${(x.cell_ids || []).map(escapeHTML).join(", ")}</td>
+                <td>${escapeHTML(x.start_utc)}</td>
+                <td>${escapeHTML(x.end_utc)}</td>
+                <td><span class="status ${status}">${escapeHTML(x.classification)}</span></td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+      </div>
+    `
+    : '<div class="empty">No incidents found.</div>';
+
+  // Sleeping-cell status
+  const sleepingContainer = document.getElementById("sleepers");
+  const suspects = sl.suspects || [];
+
+  if (suspects.length) {
+    sleepingContainer.innerHTML = `
+      <div>${suspects.map(escapeHTML).join(", ")}</div>
+    `;
+  } else {
+    sleepingContainer.innerHTML = `
+      <div class="notice">
+        <div>
+          <strong>Not assessed</strong>
+          ${escapeHTML(sl.note || "The assessment brief does not specify a sleeping-cell detection criterion. No threshold has been assumed.")}
+        </div>
+      </div>
+    `;
+  }
+
+  // Timeline chart
+  const intervals = t.intervals || [];
+
+  if (timelineChart) {
+    timelineChart.destroy();
+  }
+
+  timelineChart = new Chart(document.getElementById("timeline"), {
+    type: "line",
+    data: {
+      labels: intervals.map(x => x.timestamp.slice(5, 16)),
+      datasets: [{
+        label: "Down cells",
+        data: intervals.map(x => x.down_cells),
+        borderColor: "#2563eb",
+        backgroundColor: "rgba(37,99,235,.12)",
+        fill: true,
+        borderWidth: 2,
+        tension: .3,
+        pointRadius: 0,
+        pointHoverRadius: 5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {
+        intersect: false,
+        mode: "index"
+      },
+      plugins: {
+        legend: {
+          display: true,
+          position: "top"
+        },
+        tooltip: {
+          callbacks: {
+            label: context => " Down cells: " + context.parsed.y
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: "Time (UTC)"
+          },
+          ticks: {
+            maxTicksLimit: 12,
+            maxRotation: 0
+          },
+          grid: {
+            display: false
+          }
+        },
+        y: {
+          beginAtZero: true,
+          title: {
+            display: true,
+            text: "Number of down cells"
+          },
+          ticks: {
+            precision: 0
+          }
+        }
+      }
+    }
+  });
+
+  // Heatmap
+  const heat = document.getElementById("heat");
+  heat.innerHTML = "";
+
+  intervals.forEach(x => {
+    const d = document.createElement("div");
+    d.className = "cell";
+    d.title = x.timestamp + " · " + x.down_cells + " cells down";
+
+    const n = Number(x.down_cells) || 0;
+
+    if (n === 0) {
+      d.style.background = "#e7ebf0";
+    } else if (n <= 2) {
+      d.style.background = "#fca5a5";
+    } else if (n <= 5) {
+      d.style.background = "#ef4444";
+    } else {
+      d.style.background = "#991b1b";
+    }
+
+    heat.appendChild(d);
+  });
+}
+
+load().catch(error => {
+  console.error(error);
+  document.getElementById("metrics").innerHTML =
+    '<div class="card">Unable to load dashboard data. Check that the API server is running.</div>';
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "handover_ref": "NOC-9557",
+  "source_rows": 278788,
+  "clean_readings": 273258,
+  "duplicates_removed": 5530,
+  "total_traffic_gb": 69106.6,
+  "mean_prb_percent": 42.12,
+  "unplanned_incidents": 21,
+  "planned_incidents": 6,
+  "incident_count": 27,
+  "workers": 1,
+  "stage1_seconds": 0.591,
+  "processing_seconds": 1.164,
+  "rows_per_second": 239488.3,
+  "sleeping_cell_suspects": [],
+  "sleeping_cell_note": "Sleeping-cell rule has not been implemented: use the exact criterion in the assessment brief/change request; do not guess."
+}

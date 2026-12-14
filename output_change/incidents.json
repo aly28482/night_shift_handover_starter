@@ -1,0 +1,274 @@
+[
+  {
+    "site_id": "MH4559",
+    "start_utc": "2026-12-07T06:20:00Z",
+    "end_utc": "2026-12-07T06:45:00Z",
+    "cell_ids": [
+      "MH4559-3"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH4621",
+    "start_utc": "2026-12-07T09:20:00Z",
+    "end_utc": "2026-12-07T09:50:00Z",
+    "cell_ids": [
+      "MH4621-2"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH4482",
+    "start_utc": "2026-12-07T10:35:00Z",
+    "end_utc": "2026-12-07T11:40:00Z",
+    "cell_ids": [
+      "MH4482-1",
+      "MH4482-2",
+      "MH4482-3"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH3346",
+    "start_utc": "2026-12-07T12:40:00Z",
+    "end_utc": "2026-12-07T13:40:00Z",
+    "cell_ids": [
+      "MH3346-1"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH1006",
+    "start_utc": "2026-12-07T19:20:00Z",
+    "end_utc": "2026-12-07T20:10:00Z",
+    "cell_ids": [
+      "MH1006-2"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH4662",
+    "start_utc": "2026-12-07T19:45:00Z",
+    "end_utc": "2026-12-07T21:00:00Z",
+    "cell_ids": [
+      "MH4662-1",
+      "MH4662-2",
+      "MH4662-3"
+    ],
+    "planned": true,
+    "classification": "planned",
+    "maintenance_ticket": "CHG-48388"
+  },
+  {
+    "site_id": "MH9028",
+    "start_utc": "2026-12-07T21:10:00Z",
+    "end_utc": "2026-12-07T22:05:00Z",
+    "cell_ids": [
+      "MH9028-1"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH5387",
+    "start_utc": "2026-12-07T21:20:00Z",
+    "end_utc": "2026-12-07T22:00:00Z",
+    "cell_ids": [
+      "MH5387-1",
+      "MH5387-2",
+      "MH5387-3"
+    ],
+    "planned": true,
+    "classification": "planned",
+    "maintenance_ticket": "CHG-20312"
+  },
+  {
+    "site_id": "MH9624",
+    "start_utc": "2026-12-07T21:45:00Z",
+    "end_utc": "2026-12-07T23:05:00Z",
+    "cell_ids": [
+      "MH9624-1",
+      "MH9624-2",
+      "MH9624-3"
+    ],
+    "planned": true,
+    "classification": "planned",
+    "maintenance_ticket": "CHG-24482"
+  },
+  {
+    "site_id": "MH7282",
+    "start_utc": "2026-12-07T23:10:00Z",
+    "end_utc": "2026-12-08T00:10:00Z",
+    "cell_ids": [
+      "MH7282-1",
+      "MH7282-3"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH8531",
+    "start_utc": "2026-12-08T00:30:00Z",
+    "end_utc": "2026-12-08T00:45:00Z",
+    "cell_ids": [
+      "MH8531-3"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH4160",
+    "start_utc": "2026-12-08T00:55:00Z",
+    "end_utc": "2026-12-08T02:30:00Z",
+    "cell_ids": [
+      "MH4160-2",
+      "MH4160-3"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH1087",
+    "start_utc": "2026-12-08T01:05:00Z",
+    "end_utc": "2026-12-08T01:45:00Z",
+    "cell_ids": [
+      "MH1087-1"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH7904",
+    "start_utc": "2026-12-08T02:10:00Z",
+    "end_utc": "2026-12-08T03:10:00Z",
+    "cell_ids": [
+      "MH7904-3"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH4873",
+    "start_utc": "2026-12-08T03:10:00Z",
+    "end_utc": "2026-12-08T03:45:00Z",
+    "cell_ids": [
+      "MH4873-2"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH2986",
+    "start_utc": "2026-12-08T05:10:00Z",
+    "end_utc": "2026-12-08T06:05:00Z",
+    "cell_ids": [
+      "MH2986-1"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH5700",
+    "start_utc": "2026-12-08T06:05:00Z",
+    "end_utc": "2026-12-08T06:30:00Z",
+    "cell_ids": [
+      "MH5700-1"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH4380",
+    "start_utc": "2026-12-08T06:45:00Z",
+    "end_utc": "2026-12-08T08:10:00Z",
+    "cell_ids": [
+      "MH4380-1",
+      "MH4380-2"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH4918",
+    "start_utc": "2026-12-08T11:15:00Z",
+    "end_utc": "2026-12-08T11:40:00Z",
+    "cell_ids": [
+      "MH4918-2"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH3805",
+    "start_utc": "2026-12-08T12:35:00Z",
+    "end_utc": "2026-12-08T14:10:00Z",
+    "cell_ids": [
+      "MH3805-1",
+      "MH3805-2",
+      "MH3805-3"
+    ],
+    "planned": false,
+    "classification": "unplanned",
+    "maintenance_ticket": null
+  },
+  {
+    "site_id": "MH5735",
+    "start_utc": "2026-12-08T19:55:00Z",
+    "end_utc": "2026-12-08T20:30:00Z",
+    "cell_ids": [
+      "MH5735-1",
+      "MH5735-2",
+      "MH5735-3"
+    ],
+    "planned": true,
+    "classification": "planned",
+    "maintenance_ticket": "CHG-13275"
+  },
+  {
+    "site_id": "MH2877",
+    "start_utc": "2026-12-08T21:25:00Z",
+    "end_utc": "2026-12-08T22:30:00Z",
+    "cell_ids": [
+      "MH2877-1",
+      "MH2877-2",
+      "MH2877-3"
+    ],
+    "planned": true,
+    "classification": "planned",
+    "maintenance_ticket": "CHG-93825"
+  },
+  {
+    "site_id": "MH3340",
+    "start_utc": "2026-12-08T21:25:00Z",
+    "end_utc": "2026-12-08T22:20:00Z",
+    "cell_ids": [
+      "MH3340-1",
+      "MH3340-2",
+      "MH3340-3"
+    ],
+    "planned": true,
+    "classification": "planned",
+    "maintenance_ticket": "CHG-55419"
+  }
+]
